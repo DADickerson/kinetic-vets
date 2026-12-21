@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Kinetic Veterinary Specialists - site.css
+   Loaded after layout.css. Header, hero, team, steps, contact form, map,
+   footer and inner-page fixes so everything lines up on every screen size.
+   Colors and fonts come from the variables at the top of layout.css.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+[id] { scroll-margin-top: 20px; }
+
+.uk-button-contrast { background: var(--white); color: var(--primary); }
+.uk-button-contrast:hover { background: var(--secondary); color: var(--white); }
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.header-bar { display: flex; align-items: center; gap: 20px; }
+.header-logo { flex: none; line-height: 0; }
+.header .logo { width: 220px; height: auto; }
+.header-nav { flex: 1; }
+.header-tools { flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.header-tools .uk-button { white-space: nowrap; }
+.menu-toggle { background: none; border: 0; padding: 6px; color: var(--primary); cursor: pointer; line-height: 0; }
+.menu-toggle:hover { color: var(--secondary); }
+.header .uk-subnav { margin: 0; }
+
+/* The header floats over the photo only on the home page.
+   Every other page gets a normal white header bar above the page title. */
+body:not(.home):not(.page-template-template-home) .header { position: relative; background: var(--white); box-shadow: 0 2px 14px rgba(32,31,89,.08); }
+
+@media (min-width: 960px) and (max-width: 1199px) {
+	.header .logo { width: 180px; }
+	.header .uk-subnav { flex-wrap: nowrap; margin-left: 0; }
+	.header .uk-subnav > * { padding-left: 4px; }
+	.header .uk-subnav > li > a { padding: 8px 12px; font-size: 1.05em; white-space: nowrap; }
+	.header-tools .uk-button { font-size: 1.05em; }
+	.header-tools .uk-button { padding: 5px 26px; min-width: 0; }
+}
+@media (max-width: 767px) {
+	.header-bar { gap: 10px; }
+	.header .logo { width: 140px; }
+}
+@media (max-width: 379px) {
+	.header .logo { width: 118px; }
+	.header-tools .uk-button { padding: 5px 12px !important; }
+}
+
+/* Phone menu */
+#offcanvas-push .uk-offcanvas-bar { padding: 30px 28px; }
+#offcanvas-push .uk-nav-primary > li > a { color: var(--white); font-size: 1.35rem; padding: 10px 0; }
+#offcanvas-push .uk-nav-primary > li > a:hover { color: var(--secondary); }
+#offcanvas-push a.uk-link-reset { color: var(--white); }
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+@media (min-width: 960px) {
+	.hero .hero-text { padding-top: 70px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+	.hero .hero-text { padding-top: 150px; }
+	.hero h1 { font-size: 3em; }
+}
+/* Below 960px the hero grows to fit its text instead of cutting it off */
+@media (max-width: 959px) {
+	.hero .uk-slideshow-items { height: auto !important; min-height: 460px !important; }
+	.hero .uk-slideshow-items > li { position: relative !important; min-height: 460px; display: flex; align-items: center; }
+	.hero .hero-text { position: relative !important; top: auto !important; left: auto !important; transform: none !important; width: 100%; padding: 150px 0 60px; }
+}
+@media (max-width: 767px) {
+	.hero .hero-text { padding: 70px 0 50px; }
+	.hero .white-overlay { height: 60px; }
+}
+
+/* --------------------------------------------------------------------------
+   Services
+   -------------------------------------------------------------------------- */
+.services-grid h3 { margin: 0; }
+@media (max-width: 639px) {
+	.services-grid .service-icon { width: 90px; }
+	.services-grid .icon { max-height: 70px; }
+	.services-grid > * > .uk-grid-small { flex-wrap: nowrap; }
+}
+
+/* --------------------------------------------------------------------------
+   Team - same-size cards that center themselves for any number of people
+   -------------------------------------------------------------------------- */
+.team-grid > * { width: 33.333%; box-sizing: border-box; }
+@media (min-width: 960px) { .team-grid > * { width: 20%; } } /* up to 5 across */
+.team-photo { position: relative; max-width: 230px; margin: 0 auto; }
+.team-photo .uk-border-circle { display: block; width: 95%; margin-top: 1.5%; }
+.team-photo .team-ring { position: absolute; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; }
+.team-grid h3 { margin-top: 14px; }
+@media (max-width: 639px) {
+	.team-grid { margin-left: -20px; }
+	.team-grid > * { width: 50%; padding-left: 20px; }
+}
+
+/* --------------------------------------------------------------------------
+   How to Work With Us - works for any number of steps
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+	.steps li { flex: 1 1 0; width: auto; }
+}
+@media (max-width: 767px) {
+	/* round connector with a down chevron between the boxes (was a Font Awesome icon that no longer loads) */
+	.steps li:after { content: '' !important; font-family: inherit !important; width: 30px !important; height: 30px !important; bottom: -20px !important;
+		background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23A97C50' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat !important; }
+	.steps li:last-child:after { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Contact form (Contact Form 7)
+   -------------------------------------------------------------------------- */
+.contact-form .wpcf7 p { margin: 0 0 16px; }
+.contact-form .wpcf7 label { display: block; font-weight: 700; color: var(--primary); }
+.contact-form .wpcf7 .wpcf7-form-control-wrap { display: block; margin-top: 6px; }
+.contact-form .wpcf7 input[type="text"],
+.contact-form .wpcf7 input[type="email"],
+.contact-form .wpcf7 input[type="tel"],
+.contact-form .wpcf7 input[type="url"],
+.contact-form .wpcf7 input[type="number"],
+.contact-form .wpcf7 input[type="date"],
+.contact-form .wpcf7 select,
+.contact-form .wpcf7 textarea {
+	width: 100%; box-sizing: border-box; background: var(--light); border: 2px solid transparent; border-radius: 25px;
+	height: 50px; padding: 0 22px; font: inherit; color: var(--text); transition: border-color .2s, background .2s; }
+.contact-form .wpcf7 select { appearance: none; -webkit-appearance: none; cursor: pointer;
+	background: var(--light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23201F59' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 18px center / 16px no-repeat; padding-right: 44px; }
+.contact-form .wpcf7 textarea { height: auto; min-height: 140px; padding: 14px 22px; border-radius: 20px; resize: vertical; }
+.contact-form .wpcf7 input:focus, .contact-form .wpcf7 select:focus, .contact-form .wpcf7 textarea:focus { border-color: var(--primary); background-color: var(--white); outline: none; }
+.contact-form .wpcf7 input[type="submit"] { margin-top: 6px; }
+.contact-form .wpcf7-not-valid-tip { font-size: .85em; margin: 6px 0 0 12px; }
+.contact-form .wpcf7 form .wpcf7-response-output { margin: 16px 0 0; border-radius: 12px; padding: 10px 16px; }
+@media (max-width: 959px) { .contact-form { margin-top: 10px; } }
+@media (max-width: 639px) { .contact-form .wpcf7 input[type="submit"] { width: 100%; } }
+
+/* Photo next to the form */
+@media (max-width: 767px) { .photo-box canvas { height: auto; } .photo-box .uk-cover-container { max-height: 340px; } }
+
+/* --------------------------------------------------------------------------
+   Map
+   -------------------------------------------------------------------------- */
+.map-embed { margin-top: 30px; border-radius: 10px; overflow: hidden; background: var(--light); }
+.map-embed iframe { display: block; width: 100% !important; height: 450px; border: 0; }
+@media (max-width: 639px) { .map-embed iframe { height: 320px; } }
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.footer .footer-title { color: var(--white); font-family: var(--secondary-font); font-size: 1.2em; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; }
+.footer .footer-links li { margin-top: 6px !important; }
+.footer a { color: var(--white); }
+.footer a:hover { color: var(--secondary); text-decoration: none; }
+.footer .footer-contact { line-height: 1.6; }
+.footer .uk-accordion { border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; }
+.footer .uk-accordion-title { color: var(--white); font-size: 1rem; }
+.footer .uk-accordion-content a { color: var(--secondary); }
+.footer .footer-copy { font-size: .8rem; opacity: .7; margin-top: 24px; }
+
+/* --------------------------------------------------------------------------
+   Inner pages (page.php, single.php, blog, 404)
+   -------------------------------------------------------------------------- */
+.page-title { padding-top: 46px; padding-bottom: 46px; }
+.page-title h1 { color: var(--white); }
+@media (max-width: 639px) { .page-title { padding-top: 30px; padding-bottom: 30px; } }
+
+/* Form fields: easier to see (white fields with a visible outline instead of pale grey on white) */
+.contact-form .wpcf7 input[type="text"],
+.contact-form .wpcf7 input[type="email"],
+.contact-form .wpcf7 input[type="tel"],
+.contact-form .wpcf7 input[type="url"],
+.contact-form .wpcf7 input[type="number"],
+.contact-form .wpcf7 input[type="date"],
+.contact-form .wpcf7 select,
+.contact-form .wpcf7 textarea { background-color: var(--white); border: 2px solid #7d7fa0; color: #111; }
+.contact-form .wpcf7 input:hover, .contact-form .wpcf7 select:hover, .contact-form .wpcf7 textarea:hover { border-color: var(--primary); }
+.contact-form .wpcf7 input:focus, .contact-form .wpcf7 select:focus, .contact-form .wpcf7 textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(32,31,89,.18); }
+.contact-form .wpcf7 ::placeholder { color: #5f6080; opacity: 1; }
+.contact-form .wpcf7 label { font-size: 1.05em; }
+
+/* Phone menu button: was white text on white (the menu's light-text rule overrode it) */
+#offcanvas-push .uk-button { background: var(--secondary); color: var(--white) !important; border: 0; font-size: .92rem; font-weight: 700; line-height: 1.4; padding: 12px 10px; min-width: 0; width: 100%; box-sizing: border-box; text-align: center; white-space: nowrap; border-radius: 25px; }
+#offcanvas-push .uk-button:hover { background: var(--white); color: var(--primary) !important; }
