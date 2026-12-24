@@ -82,6 +82,9 @@ body:not(.home):not(.page-template-template-home) .header { position: relative; 
 	.services-grid .service-icon { width: 90px; }
 	.services-grid .icon { max-height: 70px; }
 	.services-grid > * > .uk-grid-small { flex-wrap: nowrap; }
+	/* Center the icon + name rows as one column under the centered heading */
+	.services-grid > * > .uk-grid-small { width: 240px; margin-left: auto; margin-right: auto; }
+	.services-grid > * > .uk-grid-small > :first-child { padding-left: 0; }
 }
 
 /* --------------------------------------------------------------------------
